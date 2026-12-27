@@ -1,0 +1,9 @@
+{
+  "type":"module",
+  "scripts":{"test":"node test.mjs","build":"esbuild app.js --bundle --format=iife --global-name=StudySync --outfile=../assets/sync.js --minify"},
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "qrcode": "^1.5.4"
+  }
+}
+

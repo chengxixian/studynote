@@ -1,0 +1,8 @@
+fastapi
+python-multipart
+uvicorn
+pypdfium2
+Pillow
+python-pptx
+olefile
+faster-whisper

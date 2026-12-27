@@ -1,0 +1,15 @@
+# local build / test artifacts
+out/
+node_modules/
+*.apk
+*.idsig
+*.zip
+*.tgz
+*.log
+
+# local secrets and model config (never commit)
+online.env
+ai/online.env
+*.jks
+*.p12
+pass
