@@ -18,6 +18,7 @@
 - **Math animation templates**: `details.sn-demo` with `sn-step-a/b/c`, `sn-move`, `sn-pulse`, `sn-spin`; templates for plane geometry, analytic geometry, solid geometry and calculus/functions in `templates/`.
 - **Quark Drive sync & sharing**: per-chapter HTML files, version history, conflict copies, share links, and link detection/transfer/import flow.
 - **Prompt includes templates**: the default AI prompt ships a canonical HTML template and animation guidance.
+- **Consistent with the app theme**: templates reuse existing app classes (`eq-box`, `formula-grid`/`formula-chip`, `err-row`/`err-loc`/`wrong`/`right`, `svg-wrap`, `sn-demo`, `example-box`) and theme tokens (`var(--primary)`, `var(--error)`, `var(--tertiary)`, `currentColor`) — no hardcoded hex colors, inline styles, or custom CSS.
 
 ## AI helper
 

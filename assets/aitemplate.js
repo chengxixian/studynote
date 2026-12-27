@@ -15,14 +15,11 @@ window.STUDYNOTE_HTML_TEMPLATE = `<!doctype html>
 <div class="card-body">
 <p>函数 <strong>$y=\\sin x$</strong> 的振幅为 $1$，最小正周期为 $2\\pi$。一个周期内，它在 $x=\\dfrac{\\pi}{2}$ 处取得最大值 $1$，在 $x=\\dfrac{3\\pi}{2}$ 处取得最小值 $-1$。</p>
 <div class="eq-box">$$\\sin(x+2\\pi)=\\sin x,\\qquad A=1,\\qquad T=2\\pi$$</div>
-<table>
-<thead><tr><th>性质</th><th>数值</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td>振幅 $A$</td><td>$1$</td><td>中线到峰值的距离</td></tr>
-<tr><td>周期 $T$</td><td>$2\\pi$</td><td>图像重复一次的最小正间距</td></tr>
-<tr><td>相位</td><td>$0$</td><td>$y=\\sin(x-\\varphi)$ 是向右平移 $\\varphi$</td></tr>
-</tbody>
-</table>
+<div class="formula-grid">
+<div class="formula-chip">振幅 $A=1$<small>中线到峰值的距离</small></div>
+<div class="formula-chip">周期 $T=2\\pi$<small>图像重复一次的最小正间距</small></div>
+<div class="formula-chip">相位 $\\varphi=0$<small>$y=\\sin(x-\\varphi)$ 是向右平移 $\\varphi$</small></div>
+</div>
 <figure class="svg-wrap">
 <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="正弦函数 y = sin(x) 在一个周期 [0, 2π] 内的图像，标出峰值与谷值">
 <title>正弦函数一个周期的图像</title>
@@ -35,7 +32,7 @@ window.STUDYNOTE_HTML_TEMPLATE = `<!doctype html>
 <line x1="80" y1="80" x2="200" y2="80" stroke-dasharray="4 5"/>
 <line x1="80" y1="260" x2="440" y2="260" stroke-dasharray="4 5"/>
 </g>
-<polyline points="80,170 110,135.6 140,106.4 170,86.9 200,80 230,86.9 260,106.4 290,135.6 320,170 350,204.4 380,233.6 410,253.1 440,260 470,253.1 500,233.6 530,204.4 560,170" fill="none" stroke="#3155d8" stroke-width="3"/>
+<polyline points="80,170 110,135.6 140,106.4 170,86.9 200,80 230,86.9 260,106.4 290,135.6 320,170 350,204.4 380,233.6 410,253.1 440,260 470,253.1 500,233.6 530,204.4 560,170" fill="none" stroke="var(--primary)" stroke-width="3"/>
 <g fill="currentColor" font-size="16">
 <text x="80" y="37" text-anchor="middle">y</text>
 <text x="69" y="85" text-anchor="end">1</text>
@@ -89,22 +86,22 @@ window.STUDYNOTE_HTML_TEMPLATE = `<!doctype html>
 <text x="552" y="185" text-anchor="middle">2π</text>
 </g>
 <g class="sn-step-a">
-<polyline points="120,162 156,126 192,99.65 228,90 264,99.65 300,126 336,162 372,198 408,224.35 444,234 480,224.35 516,198 552,162" fill="none" stroke="#b84728" stroke-width="3" stroke-dasharray="7 5"/>
+<polyline points="120,162 156,126 192,99.65 228,90 264,99.65 300,126 336,162 372,198 408,224.35 444,234 480,224.35 516,198 552,162" fill="none" stroke="var(--error)" stroke-width="3" stroke-dasharray="7 5"/>
 </g>
 <g class="sn-step-b">
-<polyline points="156,162 192,126 228,99.65 264,90 300,99.65 336,126 372,162 408,198 444,224.35 480,234 516,224.35 552,198 588,162" fill="none" stroke="#3155d8" stroke-width="3"/>
+<polyline points="156,162 192,126 228,99.65 264,90 300,99.65 336,126 372,162 408,198 444,224.35 480,234 516,224.35 552,198 588,162" fill="none" stroke="var(--primary)" stroke-width="3"/>
 </g>
 <g class="sn-move">
-<circle cx="228" cy="90" r="5" fill="#3155d8"/>
+<circle cx="228" cy="90" r="5" fill="var(--primary)"/>
 </g>
 <g class="sn-pulse">
-<circle cx="264" cy="90" r="7" fill="none" stroke="#3155d8" stroke-width="2"/>
+<circle cx="264" cy="90" r="7" fill="none" stroke="var(--primary)" stroke-width="2"/>
 </g>
 <g class="sn-step-c" fill="currentColor" font-size="16">
-<line x1="110" y1="306" x2="150" y2="306" stroke="#b84728" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="110" y1="306" x2="150" y2="306" stroke="var(--error)" stroke-width="3" stroke-dasharray="7 5"/>
 <text x="160" y="312">原图 y = sin(x)</text>
-<line x1="360" y1="306" x2="400" y2="306" stroke="#3155d8" stroke-width="3"/>
-<text x="410" y="312" fill="#3155d8">向右平移 π/6</text>
+<line x1="360" y1="306" x2="400" y2="306" stroke="var(--primary)" stroke-width="3"/>
+<text x="410" y="312" fill="var(--primary)">向右平移 π/6</text>
 </g>
 </svg>
 <figcaption>虚线为原图，实线为 $y=\\sin\\left(x-\\dfrac{\\pi}{6}\\right)$；蓝色圆点从原波峰平移到了新波峰。</figcaption>
@@ -123,7 +120,11 @@ window.STUDYNOTE_HTML_TEMPLATE = `<!doctype html>
 <article class="note-card" data-type="errata" data-wide="false" data-badge="易错点">
 <h2 class="card-title">易错点：平移方向看括号内</h2>
 <div class="card-body">
-<p>$y=\\sin\\left(x-\\dfrac{\\pi}{6}\\right)$ 是<strong>向右</strong>平移 $\\dfrac{\\pi}{6}$，不是向左；$y=\\sin\\left(x+\\dfrac{\\pi}{6}\\right)$ 才是向左平移 $\\dfrac{\\pi}{6}$。</p>
+<div class="err-row">
+<span class="err-loc">方向</span>
+<div><span class="wrong">$y=\\sin\\left(x-\\dfrac{\\pi}{6}\\right)$ 是向左平移</span></div>
+<div><span class="right">向右平移 $\\dfrac{\\pi}{6}$</span>；$y=\\sin\\left(x+\\dfrac{\\pi}{6}\\right)$ 才向左平移</div>
+</div>
 <ul>
 <li>只改变相位时，振幅与周期都不变。</li>
 <li>先找使括号内等于 $0$ 的 $x$，再看原图对应点移动到了哪里。</li>

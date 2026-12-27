@@ -59,6 +59,8 @@ Helper 接收 `multipart POST /generate`：`prompt`、`instruction`、`files`（
 - [`templates/math-animation-templates.html`](templates/math-animation-templates.html)：4 张可导入例题卡，覆盖**平面几何**（圆的切线垂直于半径）、**解析几何**（斜率变化）、**立体几何**（正方体截面）、**函数/高数**（割线逼近切线）。
 - [`templates/animation-guide.md`](templates/animation-guide.md)：LaTeX 规则、例题折叠写法、每类动画的构图与动画类选择说明。
 
+模板的 HTML 结构与样式和 App 现有笔记保持同一套 M3E 风格：复用 `note-card` / `card-title` / `card-body`、`eq-box`、`formula-grid` + `formula-chip`、`err-row` + `err-loc` + `wrong` + `right`、`svg-wrap`、`sn-demo`、`example-box` 等现有类；SVG 和样式只使用 `currentColor`、`var(--primary)`、`var(--error)`、`var(--tertiary)` 等主题变量，不写死十六进制颜色、不写内联样式或自定义 CSS，因此会随 cobalt/violet/sage/rose 与深色主题自动适配。
+
 在 App 里测试导入：右下角「＋ → 设置 → 导入 AI 生成的 HTML 笔记」，选择任一模板文件；或粘贴 HTML 源码。导入时公式会由 KaTeX 渲染，例题默认收起，展开后才显示答案与解析。
 
 ## 分享与同步（夸克网盘）

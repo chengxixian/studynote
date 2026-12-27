@@ -2,6 +2,13 @@
 
 App 里所有公式统一使用 **LaTeX**：行内 `$...$`、独立 `$$...$$`（放在 `<div class="eq-box">` 内）。App 内置 KaTeX 0.19.4（MIT）离线渲染；SVG 内的坐标刻度、点名与图例是图形标签，可用普通文字或 `π/2` 这样的简单符号，正文、例题、表格、`figcaption` 与步骤说明必须写 LaTeX。
 
+## 0. 与软件现有风格一致
+
+- **复用软件已有的类，不自定义样式**：`<article class="note-card" data-type="core|exam|errata|warn" data-badge="…">`、`<h2 class="card-title">`、`<div class="card-body">`；公式/性质速查用 `.formula-grid` + `.formula-chip`（`<small>` 写说明），勘误/错因对比用 `.err-row` + `.err-loc` + `.wrong` + `.right`，公式块用 `.eq-box`，图用 `figure.svg-wrap`。
+- **颜色只用主题变量**：中性线条与文字用 `currentColor`；强调色用 `var(--primary)`，错误/对比色用 `var(--error)`，次要强调可用 `var(--tertiary)`。这样在 cobalt/violet/sage/rose 主题与深色模式下都会跟随 App 变色；不要写死 `#3155d8`、`#b84728` 等十六进制颜色。
+- **不要写内联 `style`、自定义 `<style>`、字体或脚本**；圆角、表面色、间距由 App 的 `.eq-box` / `.formula-chip` / `.sn-demo` / `.example-box` 样式统一提供。
+- 卡片类型用 `data-type` 表达：`core` 知识点、`exam` 例题、`errata` 易错/勘误、`warn` 提醒；徽章文字放 `data-badge`，App 会自动套用现有的 M3E 渐变与徽章。
+
 ## 1. 例题折叠模板（先只显示题目）
 
 `<details class="example-box">` 默认收起，只显示 `summary` 中的题目；点击后展开 `example-solution`，看到答案、解析和可选的动画演示。
@@ -27,7 +34,7 @@ App 里所有公式统一使用 **LaTeX**：行内 `$...$`、独立 `$$...$$`（
 ```
 
 - 题干放 `summary`，`answer` 和解析放 `.example-solution`；不要在折叠框外重复写题目。
-- `summary` 右侧会自动显示「点击展开解析 / 点击收起解析」。
+- 题目后会自动显示「展开解析 / 收起解析」的 M3E 胶囊标签，边框、圆角、底色与主题色由 App 统一渲染。
 - 完整范例：`templates/ai-note-template.html` 的例题卡片。
 
 ## 2. 数学演示动画的通用写法
